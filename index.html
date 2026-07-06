@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Baromètre Santé Mentale au Travail</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+<div class="bg-decor" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-text">Buildrh</span>
+    <span class="brand-sep">·</span>
+    <span>Baromètre Santé Mentale au Travail</span>
+  </div>
+  <nav class="tabs">
+    <button class="tab-btn active" data-view="home"><span class="tab-ico">🏠</span>Accueil</button>
+    <button class="tab-btn" data-view="survey"><span class="tab-ico">📝</span>Questionnaire</button>
+    <button class="tab-btn" data-view="results" id="tab-results" disabled><span class="tab-ico">🎯</span>Mon plan d'action</button>
+    <button class="tab-btn" data-view="trends" id="tab-trends" disabled><span class="tab-ico">📊</span>Tendances</button>
+  </nav>
+</header>
+
+<main id="app">
+
+  <!-- ============ HOME / CONSENT ============ -->
+  <section id="view-home" class="view active">
+    <div class="card intro">
+      <div class="home-logo"><img src="logo-buildrh.png" alt="Build RH"></div>
+      <span class="eyebrow">Baromètre RH · 100% anonyme</span>
+      <h1>Comprendre et améliorer le <span class="text-gradient">bien-être au travail</span></h1>
+      <p>Ce questionnaire anonyme explore votre sécurité psychologique, votre charge de travail, votre santé
+        et votre environnement professionnel. À la fin, vous recevrez un <strong>plan d'action RH personnalisé</strong>
+        (ressources d'aide, droits juridiques) et pourrez consulter les <strong>tendances</strong> issues des réponses
+        déjà collectées.</p>
+
+      <div class="notice">
+        <strong>🔒 Confidentialité :</strong> vos réponses sont enregistrées de façon anonyme (aucun nom, email ou
+        identifiant demandé) dans une base de données sécurisée hébergée en Europe (Irlande), utilisée uniquement pour
+        calculer des tendances collectives. Une copie de secours reste aussi dans ce navigateur, exportable en .csv.
+        Cet outil ne remplace pas un avis médical, un médecin du travail ou un professionnel du droit.
+      </div>
+
+      <label class="consent">
+        <input type="checkbox" id="consentBox">
+        Je comprends que mes réponses, y compris des données de santé (article 9 du RGPD), sont transmises de façon
+        anonyme à une base de données partagée hébergée en Europe afin d'alimenter des tendances collectives, et je
+        consens à y répondre. J'ai pris connaissance des
+        <a href="conditions-generales.html" target="_blank" rel="noopener">conditions générales et de la politique de confidentialité</a>.
+      </label>
+
+      <button class="btn primary" id="startBtn" disabled>Commencer le questionnaire</button>
+    </div>
+  </section>
+
+  <!-- ============ SURVEY ============ -->
+  <section id="view-survey" class="view">
+    <div class="progress-wrap">
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      <span id="progressLabel">Étape 1 / 5</span>
+    </div>
+    <form id="surveyForm" class="card">
+      <div id="stepsContainer"></div>
+      <div class="form-nav">
+        <button type="button" class="btn ghost" id="prevBtn">← Précédent</button>
+        <button type="button" class="btn primary" id="nextBtn">Suivant →</button>
+        <button type="submit" class="btn primary" id="submitBtn" style="display:none">Voir mon plan d'action</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- ============ RESULTS ============ -->
+  <section id="view-results" class="view">
+    <div class="card" id="resultsSummary"></div>
+    <div class="card" id="resultsPlan"></div>
+  </section>
+
+  <!-- ============ TRENDS ============ -->
+  <section id="view-trends" class="view">
+    <div class="card">
+      <h2>Tendances issues des réponses collectées</h2>
+      <p class="muted">Ces statistiques agrègent les réponses de <strong>toutes les personnes</strong> ayant complété
+        le questionnaire, via une base de données partagée hébergée en Europe. L'export/import CSV reste disponible
+        en secours (sauvegarde locale hors-ligne).</p>
+      <div class="trend-actions">
+        <span id="responseCount"></span>
+        <button class="btn ghost" id="exportBtn">⬇ Exporter en CSV</button>
+        <label class="btn ghost file-btn">⬆ Importer un CSV
+          <input type="file" id="importInput" accept=".csv" hidden>
+        </label>
+        <button class="btn danger" id="clearBtn">🗑 Effacer ma copie locale</button>
+      </div>
+    </div>
+    <div id="trendsContent"></div>
+  </section>
+
+</main>
+
+<footer>
+  <p>Outil interne d'écoute RH · réponses anonymes, base de données hébergée en Europe ·
+    <a href="conditions-generales.html">Conditions générales & confidentialité</a></p>
+</footer>
+
+<script src="questions.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
